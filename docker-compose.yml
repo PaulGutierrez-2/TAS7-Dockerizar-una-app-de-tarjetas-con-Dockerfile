@@ -1,0 +1,11 @@
+services:
+  pokedex-app:
+    container_name: pokedex-cards-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_POKEAPI_BASE_URL: ${VITE_POKEAPI_BASE_URL}
+    ports:
+      - "8080:80"
+    restart: unless-stopped
